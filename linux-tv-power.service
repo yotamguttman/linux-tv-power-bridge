@@ -1,0 +1,12 @@
+[Unit]
+Description=Linux HDMI-CEC TV power control
+PartOf=graphical-session.target
+
+[Service]
+EnvironmentFile=-%h/.config/linux-tv-power-bridge.env
+ExecStart=%h/.local/bin/linux-tv-power
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

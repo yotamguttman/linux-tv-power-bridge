@@ -1,0 +1,34 @@
+#!/bin/bash
+
+device=${CEC_DEVICE:-/dev/cec0}
+standby_target=${CEC_STANDBY_TARGET:-15}
+cec-ctl -d "$device" --playback || exit 1
+
+last=""
+
+while true; do
+    state=$(busctl --user get-property \
+        org.gnome.Mutter.DisplayConfig \
+        /org/gnome/Mutter/DisplayConfig \
+        org.gnome.Mutter.DisplayConfig \
+        PowerSaveMode 2>/dev/null)
+
+    case "$state" in
+        "i 3"|"i 0")
+            if [ -n "$last" ] && [ "$state" != "$last" ]; then
+                if [ "$state" = "i 3" ]; then
+                    cec-ctl -d "$device" --to "$standby_target" --standby
+                else
+                    cec-ctl -d "$device" --to 0 --image-view-on
+                    if [ -n "${WAKE_RESTART_SERVICE:-}" ]; then
+                        sleep "${WAKE_RESTART_DELAY:-5}"
+                        systemctl --user restart -- "$WAKE_RESTART_SERVICE"
+                    fi
+                fi
+            fi
+            last="$state"
+            ;;
+    esac
+
+    sleep 1
+done

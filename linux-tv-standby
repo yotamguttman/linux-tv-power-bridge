@@ -1,0 +1,29 @@
+#!/bin/bash
+
+display_power() {
+    busctl --user set-property \
+        org.gnome.Mutter.DisplayConfig \
+        /org/gnome/Mutter/DisplayConfig \
+        org.gnome.Mutter.DisplayConfig \
+        PowerSaveMode i "$1"
+}
+
+display_power 3 || exit 1
+sleep 2
+
+while true; do
+    idle=$(busctl --user call \
+        org.gnome.Mutter.IdleMonitor \
+        /org/gnome/Mutter/IdleMonitor/Core \
+        org.gnome.Mutter.IdleMonitor \
+        GetIdletime) || exit 1
+
+    idle=${idle#t }
+
+    if [[ "$idle" =~ ^[0-9]+$ ]] && [ "$idle" -lt 1000 ]; then
+        display_power 0
+        exit
+    fi
+
+    sleep 0.25
+done
