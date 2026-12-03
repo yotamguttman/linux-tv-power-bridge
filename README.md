@@ -1,5 +1,7 @@
 # Linux TV Power Bridge
 
+**Status: Beta.** Syntax and mock tests pass. The published package still needs a live retest on the original hardware, and compatibility with other setups is unverified.
+
 Follow GNOME's display power state with HDMI-CEC TV standby and wake. GNOME owns the idle timer and playback inhibition. The optional shortcut sets display standby and uses GNOME's idle monitor to restore display power on input.
 
 The original setup used a Raspberry Pi 5, Raspberry Pi OS Lite 64-bit (Debian 13), GNOME Wayland and a Philips TV with EasyLink. Its migration notes record automatic and manual standby, mouse wake, post-wake audio recovery and a playback inhibition check before the account rename. The packaged scripts have mock coverage. Other TVs, adapters, desktops and Mutter versions need hardware testing.
