@@ -36,3 +36,7 @@ Check with `journalctl --user -u linux-tv-power.service -b`. Run mock checks wit
 ## Uninstall
 
 Remove the custom shortcut, if configured. Disable and stop the service with `systemctl --user disable --now linux-tv-power.service`. Remove the two installed executables and the installed unit listed above, then run `systemctl --user daemon-reload`. Keep or remove your local environment file as desired.
+
+## License
+
+Copyright (c) 2026 yotamguttman. This project is licensed under the GNU General Public License, version 3 only (GPL-3.0-only). See [LICENSE](LICENSE).
